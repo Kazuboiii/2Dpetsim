@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  web:                  # This is your Django app
+    build: .            # Build from your Dockerfile
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app          # Your code is shared live (changes appear instantly)
+    ports:
+      - "8000:8000"     # Access at http://localhost:8000
+    depends_on:
+      - redis           # Wait for Redis to start first
+
+  redis:                # Redis container
+    image: redis:7      # Official Redis
+    ports:
+      - "6379:6379"     # Redis port (you can remove this line later if not needed)

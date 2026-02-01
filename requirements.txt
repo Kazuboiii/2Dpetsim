@@ -1,0 +1,6 @@
+django>=5.0
+djangorestframework
+channels>=4.0
+channels_redis>=4.0
+redis>=5.0
+# add others like celery if you use it later
