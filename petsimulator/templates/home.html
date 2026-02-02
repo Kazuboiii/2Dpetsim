@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center py-20">
+    <h1 class="text-6xl font-rpg-title text-parchment drop-shadow-2xl">Welcome to Slime Arena</h1>
+    <p class="text-2xl mt-8 text-stone-gray/90">A top-down survival RPG where you fight endless slime waves!</p>
+    <a href="{% url 'petsimulator:game' %}" class="mt-12 inline-block bg-gradient-to-r from-moss to-forest-green text-parchment px-16 py-8 rounded-full text-3xl font-bold shadow-2xl hover:scale-105 transition-transform">Enter the Arena →</a>
+</div>
+{% endblock %}

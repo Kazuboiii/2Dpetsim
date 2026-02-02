@@ -1,0 +1,76 @@
+<!-- core/templates/core/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Slime Arena RPG{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for RPG feel: Cinzel (gothic title), Uncial Antiqua (medieval body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+    <!-- Custom Tailwind config for dungeon theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dungeon-dark': '#1a2a1a',
+                        'forest-green': '#2d5016',
+                        'stone-gray': '#8b7355',
+                        'parchment': '#f4e4bc',
+                        'moss': '#556b2f',
+                    },
+                    fontFamily: {
+                        'rpg-title': ['Cinzel', 'serif'],
+                        'rpg-body': ['Uncial Antiqua', 'serif'],
+                    },
+                    backgroundImage: {
+                        'dungeon-bg': "linear-gradient(135deg, #1a2a1a 0%, #2d5016 50%, #0f1a0f 100%)",
+                        'parchment-texture': "url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjYwMCIgdmlld0JveD0iMCAwIDYwMCA2MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjZjRlNGJjIiByeD0iMTAiIHJ5PSIxMCIvPgo8L3N2Zz4=')",
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Phaser CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-gradient-to-br bg-dungeon-bg from-dungeon-dark via-forest-green to-dungeon-dark min-h-screen font-rpg-body text-parchment antialiased">
+    <!-- Navbar: Stone bar with glow -->
+    <nav class="bg-stone-gray/80 backdrop-blur-md border-b-4 border-moss shadow-2xl shadow-moss/50 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-3xl font-rpg-title text-parchment drop-shadow-lg">🗡️ Slime Arena</h1>
+                </div>
+                <div class="flex space-x-8">
+                    <a href="{% url 'petsimulator:home' %}" class="text-parchment hover:text-moss font-bold transition-all duration-300 hover:scale-105 hover:shadow-md px-3 py-2 rounded-lg bg-moss/20 backdrop-blur-sm">🏠 Home</a>
+                    <a href="{% url 'petsimulator:game' %}" class="text-parchment hover:text-moss font-bold transition-all duration-300 hover:scale-105 hover:shadow-md px-3 py-2 rounded-lg bg-moss/20 backdrop-blur-sm">⚔️ Arena</a>
+                    <a href="{% url 'petsimulator:leaderboard' %}" class="text-parchment hover:text-moss font-bold transition-all duration-300 hover:scale-105 hover:shadow-md px-3 py-2 rounded-lg bg-moss/20 backdrop-blur-sm">🏆 Leaderboard</a>
+                    {% if user.is_authenticated %}
+                        <span class="text-sm text-moss">👤 {{ user.username }}</span>
+                        <a href="#" class="text-parchment hover:text-moss transition-all duration-300 px-3 py-2 rounded-lg bg-moss/20 backdrop-blur-sm">🚪 Logout</a>
+                    {% else %}
+                        <a href="#" class="text-parchment hover:text-moss transition-all duration-300 px-3 py-2 rounded-lg bg-moss/20 backdrop-blur-sm">🔑 Login</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer: Mossy stone -->
+    <footer class="bg-stone-gray/90 border-t-4 border-moss mt-auto p-8 text-center text-parchment/80 font-rpg-body">
+        <p>🌿 Forged in the depths of the Slime Dungeon | Survive the Waves 🗡️</p>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
